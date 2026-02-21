@@ -2,31 +2,33 @@ import streamlit as st
 import random
 import time
 
-# --- הגדרות הדף ---
-st.set_page_config(page_title="גלאי האומניקים", page_icon="🤖")
+# כותרת האפליקציה
+st.title("בודק האומניק הגדול 🤖")
 
-st.title("🤖 האם עומר הוא אומניק?")
-st.write("המערכת מבצעת סריקה קוונטית-ביומטרית כדי לגלות את האמת המטרידה...")
+st.write("הכנס את הפרטים כדי לבדוק האם הדמות היא אומניקית (Omnic) או לא:")
 
-st.divider()
+# תיבות קלט מהמשתמש
+name = st.text_input("שם הדמות:")
+description = st.text_input("תיאור הדמות:")
 
-# --- כפתור הבדיקה ---
-if st.button("סרוק את עומר עכשיו 🔍", use_container_width=True, type="primary"):
-    
-    # אנימציית טעינה בשביל המתח
-    with st.spinner("מעבד נתונים ביולוגיים ומכניים..."):
-        time.sleep(1.5) # עוצר את הקוד לשנייה וחצי
-        
-        # ההגרלה הגדולה (50% לכל צד)
-        is_omnic = random.choice([True, False])
-        
-        # --- הצגת התוצאה ---
-        if is_omnic:
-            st.error("🚨 אזעקת אמת: עומר הוא אומניק! 🤖 היזהרו!")
-            st.snow() # אפקט של שלג/דרמה
-        else:
-            st.success("✅ צפירת הרגעה: עומר הוא בן אדם רגיל (או לפחות סייבורג שמסתיר את זה ממש טוב) 🧑")
-            st.balloons() # אפקט של בלונים לציון הניצחון האנושי
+# כפתור הבדיקה
+if st.button('בדוק סטטוס אומניק...'):
+    if name and description:
+        # יצירת אפקט של "טעינה" כדי להוסיף מתח
+        with st.spinner('סורק נתונים ביולוגיים ודיגיטליים...'):
+            time.sleep(1.5)
             
-st.divider()
-st.caption("פותח על ידי המעבדה לחקר האנושות.")
+            # בחירה אקראית
+            is_omnic = random.choice([True, False])
+            
+            if is_omnic:
+                st.subheader(f"התוצאה עבור {name}:")
+                st.success("זהו אומניק! 🤖")
+                st.info(f"התיאור '{description}' תואם למערכות רובוטיות מתקדמות.")
+                st.balloons() # חגיגה אם זה אומניק
+            else:
+                st.subheader(f"התוצאה עבור {name}:")
+                st.error("לא אומניק. 👤")
+                st.warning(f"למרות התיאור '{description}', מדובר ביצור אורגני לחלוטין.")
+    else:
+        st.warning("בבקשה מלא גם שם וגם תיאור לפני הבדיקה!")
